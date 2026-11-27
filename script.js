@@ -50,6 +50,13 @@
   // What she wins after popping 19 balloons. TODO: set the real prize.
   const PRIZE_TEXT = 'A dinner of your choice, the first time we are in the same city. I am paying.';
 
+  // Where you both are (exact spots). Shown on the "distance between us" map.
+  // Anyone with the link can read these, so blur them to city level if you prefer.
+  const LOCATIONS = {
+    me:  { name: 'Bilal',  place: 'Lebanon', lat: 33.819668, lon: 35.815156 },
+    her: { name: 'Gannah', place: 'Egypt',   lat: 29.999188, lon: 31.162413 },
+  };
+
   // Optional: the day you will meet again, e.g. '2027-06-01T00:00:00+02:00'. null = hidden.
   const MEET_DATE = null;
 
@@ -422,4 +429,106 @@
     });
   }
   initReasons();
+
+  /* ======================================================================
+     "Distance between us" map (illustrated SVG, real coordinates)
+     ====================================================================== */
+  /** Great-circle distance in km between two lat/lon points. */
+  function haversineKm(a, b) {
+    const rad = d => d * Math.PI / 180;
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
+              Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(h));
+  }
+
+  function initMap() {
+    const svg = $('mapSvg');
+    const { me, her } = LOCATIONS;
+    const W = 800, H = 440, PAD = 90;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Project lat/lon to SVG x/y, fitted to the two points and centred.
+    // Longitude is scaled by cos(latitude) so shapes and angles look right.
+    const midLat = (me.lat + her.lat) / 2 * Math.PI / 180;
+    const wx = p => p.lon * Math.cos(midLat);
+    const spanX = Math.abs(wx(me) - wx(her)) || 1;
+    const spanY = Math.abs(me.lat - her.lat) || 1;
+    const scale = Math.min((W - 2 * PAD) / spanX, (H - 2 * PAD) / spanY);
+    const cx = (wx(me) + wx(her)) / 2;
+    const cy = (me.lat + her.lat) / 2;
+    const project = p => ({
+      x: W / 2 + (wx(p) - cx) * scale,
+      y: H / 2 - (p.lat - cy) * scale,
+    });
+
+    const a = project(her), b = project(me);
+    const ctrl = { x: (a.x + b.x) / 2, y: Math.max(24, Math.min(a.y, b.y) - 110) };
+    const route = `M${a.x} ${a.y} Q${ctrl.x} ${ctrl.y} ${b.x} ${b.y}`;
+
+    const heartPath = 'M0 6C-3-4-14-1-10 6c2 5 10 10 10 10s8-5 10-10C14-1 3-4 0 6z';
+    const pin = (p, loc, color) => {
+      const label = `${loc.name} · ${loc.place}`;
+      const w = label.length * 10 + 28;
+      return `
+        <g class="map-pin" data-who="${loc.name}" tabindex="0" role="button" aria-label="${label}">
+          <circle class="ring" cx="${p.x}" cy="${p.y}" r="16" fill="${color}"/>
+          <path d="${heartPath}" fill="${color}" stroke="#fff" stroke-width="3" paint-order="stroke"
+                transform="translate(${p.x} ${p.y - 8}) scale(1.5)"/>
+          <rect x="${p.x - w / 2}" y="${p.y + 34}" width="${w}" height="30" rx="15" fill="#fff"/>
+          <text x="${p.x}" y="${p.y + 55}" text-anchor="middle">${label}</text>
+        </g>`;
+    };
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd0e4"/><stop offset="1" stop-color="#ffeaf3"/>
+        </linearGradient>
+        <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+          <circle cx="14" cy="14" r="2" fill="#ff9fc7" opacity=".45"/>
+        </pattern>
+      </defs>
+      <rect width="${W}" height="${H}" fill="url(#sea)"/>
+      <rect width="${W}" height="${H}" fill="url(#dots)"/>
+      <ellipse cx="${a.x - 10}" cy="${a.y + 10}" rx="190" ry="105" fill="#fff4f9" opacity=".85"/>
+      <ellipse cx="${b.x + 10}" cy="${b.y - 4}"  rx="150" ry="85"  fill="#fff4f9" opacity=".85"/>
+      <path d="M40 70q30-26 62 0q26-18 52 4q-4 18-50 18q-52 4-64-22z" fill="#fff" opacity=".8"/>
+      <path d="M640 360q26-22 56 0q24-14 46 4q-2 14-44 14q-46 4-58-18z" fill="#fff" opacity=".8"/>
+      <path id="route" d="${route}" fill="none" stroke="#d6337a" stroke-width="4"
+            stroke-linecap="round" stroke-dasharray="2 12"/>
+      ${pin(a, her, '#ff5fa2')}
+      ${pin(b, me, '#b98cff')}
+      ${reduceMotion ? '' : `<path d="${heartPath}" fill="#ffd23f" stroke="#d6337a" stroke-width="2">
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion>
+      </path>`}`;
+
+    svg.querySelectorAll('.map-pin').forEach(el => {
+      const go = () => confetti(40);
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
+
+    // Distance: count up when scrolled into view
+    const km = haversineKm(me, her);
+    const text = n => `${Math.round(n).toLocaleString()} km · ${Math.round(n * 0.621371).toLocaleString()} miles apart`;
+    const label = $('distanceText');
+    label.textContent = text(km);
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      label.textContent = text(0);
+      new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        const t0 = performance.now();
+        (function step(now) {
+          const t = Math.min(1, (now - t0) / 1600);
+          label.textContent = text(km * (1 - (1 - t) ** 3));
+          if (t < 1) requestAnimationFrame(step);
+        })(t0);
+      }, { threshold: .4 }).observe(label);
+    }
+  }
+  initMap();
 }
