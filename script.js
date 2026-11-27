@@ -507,9 +507,9 @@
 
     map.fitBounds([[her.lat, her.lon], [me.lat, me.lon]], { padding: [60, 60] });
 
-    // A little heart travelling from her to you
+    // A little heart travelling from you to her
     if (!reduceMotion) {
-      const traveller = L.marker([her.lat, her.lon], {
+      const traveller = L.marker([me.lat, me.lon], {
         icon: L.divIcon({ className: 'heart-travel', html: '♥', iconSize: [24, 24], iconAnchor: [12, 12] }),
         interactive: false,
         keyboard: false,
@@ -517,7 +517,7 @@
       const t0 = performance.now();
       (function fly(now) {
         const t = ((now - t0) / 6000) % 1;
-        traveller.setLatLng([her.lat + (me.lat - her.lat) * t, her.lon + (me.lon - her.lon) * t]);
+        traveller.setLatLng([me.lat + (her.lat - me.lat) * t, me.lon + (her.lon - me.lon) * t]);
         requestAnimationFrame(fly);
       })(t0);
     }
