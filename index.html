@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@500;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -89,7 +91,7 @@
       <p class="sub">Not that far on the map, but far enough that I count the days. Tap a heart.</p>
 
       <div class="map">
-        <svg id="mapSvg" viewBox="0 0 800 440" role="img" aria-label="Map showing Bilal and Gannah's two homes and the distance between them"></svg>
+        <div id="map" role="region" aria-label="Map showing Bilal's and Gannah's homes and the distance between them"></div>
       </div>
 
       <p class="distance-pill pill" id="distanceText">– km</p>
@@ -198,6 +200,8 @@
 
   <footer>made with love (and a lot of pink) for Gannah · 2 December 2026</footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="script.js"></script>
 </body>
 </html>

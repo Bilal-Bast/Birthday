@@ -442,73 +442,8 @@
   }
 
   function initMap() {
-    const svg = $('mapSvg');
     const { me, her } = LOCATIONS;
-    const W = 800, H = 440, PAD = 90;
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Project lat/lon to SVG x/y, fitted to the two points and centred.
-    // Longitude is scaled by cos(latitude) so shapes and angles look right.
-    const midLat = (me.lat + her.lat) / 2 * Math.PI / 180;
-    const wx = p => p.lon * Math.cos(midLat);
-    const spanX = Math.abs(wx(me) - wx(her)) || 1;
-    const spanY = Math.abs(me.lat - her.lat) || 1;
-    const scale = Math.min((W - 2 * PAD) / spanX, (H - 2 * PAD) / spanY);
-    const cx = (wx(me) + wx(her)) / 2;
-    const cy = (me.lat + her.lat) / 2;
-    const project = p => ({
-      x: W / 2 + (wx(p) - cx) * scale,
-      y: H / 2 - (p.lat - cy) * scale,
-    });
-
-    const a = project(her), b = project(me);
-    const ctrl = { x: (a.x + b.x) / 2, y: Math.max(24, Math.min(a.y, b.y) - 110) };
-    const route = `M${a.x} ${a.y} Q${ctrl.x} ${ctrl.y} ${b.x} ${b.y}`;
-
-    const heartPath = 'M0 6C-3-4-14-1-10 6c2 5 10 10 10 10s8-5 10-10C14-1 3-4 0 6z';
-    const pin = (p, loc, color) => {
-      const label = `${loc.name} · ${loc.place}`;
-      const w = label.length * 10 + 28;
-      return `
-        <g class="map-pin" data-who="${loc.name}" tabindex="0" role="button" aria-label="${label}">
-          <circle class="ring" cx="${p.x}" cy="${p.y}" r="16" fill="${color}"/>
-          <path d="${heartPath}" fill="${color}" stroke="#fff" stroke-width="3" paint-order="stroke"
-                transform="translate(${p.x} ${p.y - 8}) scale(1.5)"/>
-          <rect x="${p.x - w / 2}" y="${p.y + 34}" width="${w}" height="30" rx="15" fill="#fff"/>
-          <text x="${p.x}" y="${p.y + 55}" text-anchor="middle">${label}</text>
-        </g>`;
-    };
-
-    svg.innerHTML = `
-      <defs>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ffd0e4"/><stop offset="1" stop-color="#ffeaf3"/>
-        </linearGradient>
-        <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
-          <circle cx="14" cy="14" r="2" fill="#ff9fc7" opacity=".45"/>
-        </pattern>
-      </defs>
-      <rect width="${W}" height="${H}" fill="url(#sea)"/>
-      <rect width="${W}" height="${H}" fill="url(#dots)"/>
-      <ellipse cx="${a.x - 10}" cy="${a.y + 10}" rx="190" ry="105" fill="#fff4f9" opacity=".85"/>
-      <ellipse cx="${b.x + 10}" cy="${b.y - 4}"  rx="150" ry="85"  fill="#fff4f9" opacity=".85"/>
-      <path d="M40 70q30-26 62 0q26-18 52 4q-4 18-50 18q-52 4-64-22z" fill="#fff" opacity=".8"/>
-      <path d="M640 360q26-22 56 0q24-14 46 4q-2 14-44 14q-46 4-58-18z" fill="#fff" opacity=".8"/>
-      <path id="route" d="${route}" fill="none" stroke="#d6337a" stroke-width="4"
-            stroke-linecap="round" stroke-dasharray="2 12"/>
-      ${pin(a, her, '#ff5fa2')}
-      ${pin(b, me, '#b98cff')}
-      ${reduceMotion ? '' : `<path d="${heartPath}" fill="#ffd23f" stroke="#d6337a" stroke-width="2">
-        <animateMotion dur="6s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion>
-      </path>`}`;
-
-    svg.querySelectorAll('.map-pin').forEach(el => {
-      const go = () => confetti(40);
-      el.addEventListener('click', go);
-      el.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-      });
-    });
 
     // Distance: count up when scrolled into view
     const km = haversineKm(me, her);
@@ -528,6 +463,63 @@
           if (t < 1) requestAnimationFrame(step);
         })(t0);
       }, { threshold: .4 }).observe(label);
+    }
+
+    // Real map (Leaflet + OpenStreetMap). If it can't load (offline), the distance still shows.
+    const mapEl = $('map');
+    if (typeof L === 'undefined') {
+      mapEl.textContent = 'The map needs an internet connection ♡';
+      mapEl.classList.add('map-offline');
+      return;
+    }
+
+    const map = L.map(mapEl, {
+      scrollWheelZoom: false,          // don't hijack page scrolling
+      dragging: !L.Browser.mobile,     // one-finger scroll stays with the page on phones
+      tap: false,
+    });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    const heartSvg = color =>
+      `<svg viewBox="-12 -2 24 24" width="40" height="40"><path d="M0 6C-3-4-14-1-10 6c2 5 10 10 10 10s8-5 10-10C14-1 3-4 0 6z" fill="${color}" stroke="#fff" stroke-width="2.5" paint-order="stroke"/></svg>`;
+
+    const addPin = (loc, color) => {
+      const name = `${loc.name} · ${loc.place}`;
+      const icon = L.divIcon({
+        className: 'heart-pin',
+        html: `${heartSvg(color)}<span>${name}</span>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 36],
+      });
+      L.marker([loc.lat, loc.lon], { icon, title: name, keyboard: true })
+        .addTo(map)
+        .on('click', () => confetti(40));
+    };
+    addPin(her, '#ff5fa2');
+    addPin(me, '#b98cff');
+
+    L.polyline([[her.lat, her.lon], [me.lat, me.lon]], {
+      color: '#d6337a', weight: 4, dashArray: '2 10', lineCap: 'round',
+    }).addTo(map);
+
+    map.fitBounds([[her.lat, her.lon], [me.lat, me.lon]], { padding: [60, 60] });
+
+    // A little heart travelling from her to you
+    if (!reduceMotion) {
+      const traveller = L.marker([her.lat, her.lon], {
+        icon: L.divIcon({ className: 'heart-travel', html: '♥', iconSize: [24, 24], iconAnchor: [12, 12] }),
+        interactive: false,
+        keyboard: false,
+      }).addTo(map);
+      const t0 = performance.now();
+      (function fly(now) {
+        const t = ((now - t0) / 6000) % 1;
+        traveller.setLatLng([her.lat + (me.lat - her.lat) * t, her.lon + (me.lon - her.lon) * t]);
+        requestAnimationFrame(fly);
+      })(t0);
     }
   }
   initMap();
