@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday Gannah</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@500;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== Hero ========== -->
+  <section class="band">
+    <div class="wrap hero">
+      <div>
+        <span class="kicker">✿ 2 December ✿</span>
+        <h1 class="name" id="name">Gannah</h1>
+        <p class="age">is turning <b>19</b> and that's a very big deal</p>
+
+        <div id="clock"></div>
+
+        <div class="cta">
+          <button id="toGame">Play a silly game</button>
+          <button class="ghost" id="toLetter">Open your letter</button>
+        </div>
+      </div>
+
+      <div class="stage">
+        <!-- Balloon bunch (also defines the shared #balloon symbol used by the game) -->
+        <svg class="bunch" viewBox="0 0 520 520" aria-hidden="true">
+          <defs>
+            <radialGradient id="shine" cx=".35" cy=".3" r=".7">
+              <stop offset="0"   stop-color="#fff" stop-opacity=".7"/>
+              <stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+            <symbol id="balloon" viewBox="0 0 80 130">
+              <ellipse cx="40" cy="42" rx="34" ry="40" fill="currentColor"/>
+              <ellipse cx="40" cy="42" rx="34" ry="40" fill="url(#shine)"/>
+              <path d="M35 81h10l-5 7z" fill="currentColor"/>
+              <path d="M40 88c-6 12 6 22 0 40" stroke="#c2477f" stroke-width="2" fill="none"/>
+            </symbol>
+          </defs>
+          <g style="color:#ff5fa2"><use href="#balloon" x="350" y="10"  width="120" height="195"/></g>
+          <g style="color:#ffd23f"><use href="#balloon" x="430" y="90"  width="90"  height="146"/></g>
+          <g style="color:#b98cff"><use href="#balloon" x="0"   y="40"  width="100" height="162"/></g>
+          <g style="color:#ff9fc7"><use href="#balloon" x="20"  y="320" width="80"  height="130"/></g>
+        </svg>
+
+        <!-- Polaroid -->
+        <div class="polaroid">
+          <div class="tape"></div>
+          <div class="pic" id="pic">
+            <!-- PHOTO: replace this svg with <img src="..." alt="Photo of Gannah"> -->
+            <svg viewBox="0 0 300 300" role="img" aria-label="Photo of Gannah">
+              <rect width="300" height="300" fill="#ffc2dc"/>
+              <circle cx="150" cy="130" r="58" fill="#fff" opacity=".8"/>
+              <rect x="60" y="200" width="180" height="120" rx="60" fill="#fff" opacity=".8"/>
+              <path d="M128 128q6 8 12 0M160 128q6 8 12 0" stroke="#d6337a" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M136 150q14 14 28 0" stroke="#d6337a" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="118" cy="146" r="8" fill="#ff8fc0"/>
+              <circle cx="182" cy="146" r="8" fill="#ff8fc0"/>
+            </svg>
+          </div>
+          <p>the birthday girl ♡</p>
+        </div>
+
+        <!-- "Level 19" sticker -->
+        <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 6l12 22 25-6-4 25 21 14-21 14 4 25-25-6-12 22-12-22-25 6 4-25L6 61l21-14-4-25 25 6z" fill="#ffd23f"/>
+          <text x="60" y="58" text-anchor="middle" font-family="Chewy" font-size="22" fill="#d6337a">level</text>
+          <text x="60" y="84" text-anchor="middle" font-family="Chewy" font-size="30" fill="#d6337a">19</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Game ========== -->
+  <section class="band game" id="game">
+    <div class="wrap">
+      <h2>Pop 19 balloons!</h2>
+      <p class="sub">
+        One balloon for every year of you. Tap the pink ones, but watch out for the grumpy
+        grey clouds, they steal a point. Pop all 19 and you win a prize.
+      </p>
+
+      <div class="box" id="box">
+        <div class="cloud" style="width:140px; height:44px; left:8%;  top:22%"></div>
+        <div class="cloud" style="width:100px; height:34px; right:12%; top:40%"></div>
+        <div class="cloud" style="width:170px; height:50px; left:40%; top:70%"></div>
+
+        <div class="hud">
+          <span class="pill" id="score">0 / 19</span>
+          <span class="meter"><i id="bar"></i></span>
+          <span class="pill" id="best">best ⏱ –</span>
+        </div>
+
+        <div class="overlay" id="start">
+          <div>
+            <h3>Ready, birthday girl?</h3>
+            <p>Balloons float up from the bottom. Be quick, be silly, be 19.</p>
+            <button id="play">Start popping</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="win" hidden>
+          <div>
+            <h3>You did it!!</h3>
+            <p id="winText">19 balloons, 19 years, one amazing person.</p>
+            <div class="cta" style="justify-content:center">
+              <button id="prize">Claim your prize</button>
+              <button class="ghost" id="again">Play again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span><svg viewBox="0 0 80 100"><use href="#balloon" style="color:#ff5fa2"/></svg> +1</span>
+        <span><svg viewBox="0 0 80 100"><use href="#balloon" style="color:#ffd23f"/></svg> golden +2</span>
+        <span><svg viewBox="0 0 80 100"><use href="#balloon" style="color:#9a8aa3"/></svg> grumpy −1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Letter ========== -->
+  <section class="band letter-band" id="letter">
+    <div class="wrap">
+      <h2>A little letter for you</h2>
+      <p class="sub">Sealed with way too many hearts. Tap to open.</p>
+
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Open the letter">
+        <svg viewBox="0 0 400 260" aria-hidden="true">
+          <rect x="6" y="6" width="388" height="248" rx="16" fill="#fff4f9" stroke="#ff9fc7" stroke-width="4"/>
+          <path d="M10 14l190 136L390 14" fill="#ffd6e8" stroke="#ff9fc7" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M10 250l140-110M390 250L250 140" stroke="#ff9fc7" stroke-width="4"/>
+          <path d="M200 120c-14-20-44-10-36 14 6 16 36 34 36 34s30-18 36-34c8-24-22-34-36-14z" fill="#ff5fa2"/>
+        </svg>
+        <p class="hint">for Gannah, from me ♡</p>
+      </div>
+
+      <div class="paper" id="paper">
+        <svg class="heart" viewBox="0 0 60 54" aria-hidden="true">
+          <path d="M30 12C24 0 0 2 4 20c4 14 26 30 26 30s22-16 26-30C60 2 36 0 30 12z" fill="#ff5fa2"/>
+        </svg>
+        <p>Dear Gannah,</p>
+        <p>Happy 19th birthday, my favourite human! I made you a whole website because a normal card felt way too small for how much you mean to me.</p>
+        <p>Thank you for your laugh, for your patience with my nonsense, and for making ordinary days feel like little celebrations. Every year with you somehow gets better than the last.</p>
+        <p>I hope 19 brings you everything you've been wishing for: big dreams coming true, tiny happy surprises, and lots of cake. I'll be right here cheering for you the whole way.</p>
+        <p>Now go eat something sweet. That's an order.</p>
+        <p class="sig">Love you always,<br>Bilal ♡</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>made with love (and a lot of pink) for Gannah · 2 December 2026</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
