@@ -22,7 +22,10 @@
         <h1 class="name" id="name">Gannah</h1>
         <p class="age">is turning <b>19</b> and that's a very big deal</p>
 
+        <p class="distance">miles apart, same sky ♡</p>
+
         <div id="clock"></div>
+        <p class="meet" id="meet" hidden></p>
 
         <div class="cta">
           <button id="toGame">Play a silly game</button>
@@ -55,7 +58,7 @@
         <div class="polaroid">
           <div class="tape"></div>
           <div class="pic" id="pic">
-            <!-- PHOTO: replace this svg with <img src="..." alt="Photo of Gannah"> -->
+            <!-- Placeholder drawing. Add photo files to PHOTOS in script.js and this is replaced by the gallery. -->
             <svg viewBox="0 0 300 300" role="img" aria-label="Photo of Gannah">
               <rect width="300" height="300" fill="#ffc2dc"/>
               <circle cx="150" cy="130" r="58" fill="#fff" opacity=".8"/>
@@ -66,8 +69,9 @@
               <circle cx="182" cy="146" r="8" fill="#ff8fc0"/>
             </svg>
           </div>
-          <p>the birthday girl ♡</p>
+          <p id="caption">the birthday girl ♡</p>
         </div>
+        <p class="tap-hint" id="photoHint" hidden>tap the photo ♡</p>
 
         <!-- "Level 19" sticker -->
         <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
@@ -117,6 +121,14 @@
             </div>
           </div>
         </div>
+
+        <div class="overlay" id="prizeOverlay" hidden>
+          <div>
+            <h3>Your prize ♡</h3>
+            <p id="prizeText"></p>
+            <button id="prizeToLetter">Read your letter</button>
+          </div>
+        </div>
       </div>
 
       <div class="legend">
@@ -124,6 +136,18 @@
         <span><svg viewBox="0 0 80 100"><use href="#balloon" style="color:#ffd23f"/></svg> golden +2</span>
         <span><svg viewBox="0 0 80 100"><use href="#balloon" style="color:#9a8aa3"/></svg> grumpy −1</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ========== 19 reasons ========== -->
+  <section class="band reasons-band" id="reasons">
+    <div class="wrap">
+      <h2>19 reasons I love you</h2>
+      <p class="sub">One for every year. Tap a heart to open it.</p>
+
+      <div class="hearts" id="hearts"></div>
+      <p class="reason-count" id="reasonCount">0 / 19 opened</p>
+      <div class="reason-card" id="reasonCard" aria-live="polite">Pick a heart ♡</div>
     </div>
   </section>
 
@@ -151,6 +175,8 @@
         <p>Happy 19th birthday, my favourite human! I made you a whole website because a normal card felt way too small for how much you mean to me.</p>
         <p>Thank you for your laugh, for your patience with my nonsense, and for making ordinary days feel like little celebrations. Every year with you somehow gets better than the last.</p>
         <p>I hope 19 brings you everything you've been wishing for: big dreams coming true, tiny happy surprises, and lots of cake. I'll be right here cheering for you the whole way.</p>
+        <!-- TODO: write the distance paragraph with Bilal -->
+        <p>Being so far away is the hardest part, but every call, every message and every little "good morning" makes the distance feel smaller. One day we'll celebrate in the same room.</p>
         <p>Now go eat something sweet. That's an order.</p>
         <p class="sig">Love you always,<br>Bilal ♡</p>
       </div>

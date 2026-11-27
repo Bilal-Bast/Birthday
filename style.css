@@ -579,3 +579,77 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Long-distance touches, photo gallery, reasons, prize
+   ========================================================================== */
+.distance {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font: 700 22px Gaegu;
+}
+
+.meet {
+  margin: 0 0 18px;
+  color: var(--deep);
+  font: 400 24px Chewy;
+}
+
+.tap-hint {
+  position: absolute;
+  left: 8%;
+  bottom: 2%;
+  z-index: 3;
+  margin: 0;
+  color: var(--deep);
+  font: 700 20px Gaegu;
+  transform: rotate(-4deg);
+}
+
+.polaroid.swap {
+  animation: swap .45s ease-out;
+}
+
+.reasons-band .wrap {
+  max-width: 820px;
+}
+
+.hearts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 12px;
+}
+
+.heart-btn {
+  min-height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  font: 400 22px Chewy;
+}
+
+.heart-btn.opened {
+  background: var(--sun);
+  color: #4a1530;
+  box-shadow: 0 5px 0 #d9a800;
+}
+
+.reason-count {
+  margin: 18px 0 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.reason-card {
+  min-height: 96px;
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--paperInk);
+  font: 700 clamp(22px, 3vw, 28px)/1.4 Gaegu;
+  box-shadow: 0 8px 0 var(--shadow);
+}
+
+@keyframes swap {
+  from { transform: rotate(-12deg) translateX(30px); opacity: .4; }
+  to   { transform: rotate(-5deg); opacity: 1; }
+}
