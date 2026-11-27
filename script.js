@@ -27,14 +27,14 @@
   // 19 reasons, one per heart. TODO: replace these with Bilal's real reasons.
   const REASONS = [
     'Your laugh makes my whole day better.',
-    'You are patient with my nonsense.',
-    'You make ordinary days feel like celebrations.',
+    'You are soo cute.',
+    'You make boring days feel like celebrations.',
     'You are always there when I need you.',
-    'You are brave about the things that scare you.',
+    'You are soo funny and i cant stop laughing when texting you.',
     'You are kind to everyone you meet.',
-    'You make me want to be better.',
-    'You believe in me.',
-    'Your smile is my favourite thing on a screen.',
+    'You make me want to be better for you.',
+    'You believe in me and thats what makes me feel special.',
+    'Your smile is my favourite thing.',
     'You make the distance feel small.',
     'You remember the little things.',
     'You are silly with me.',
@@ -43,7 +43,7 @@
     'You make me laugh when I am down.',
     'You are beautiful inside and out.',
     'You are my best friend.',
-    'You make every call the best part of my day.',
+    'You make every notification the best part of my day wishing that its from you.',
     'You are you, and I love you.',
   ];
 
