@@ -147,11 +147,6 @@
     confetti(70);
   }
 
-  function scrollToLetterAndOpen() {
-    $('letter').scrollIntoView();
-    openLetter();
-  }
-
   envelope.addEventListener('click', openLetter);
   envelope.addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -159,9 +154,6 @@
       openLetter();
     }
   });
-
-  $('toLetter').addEventListener('click', scrollToLetterAndOpen);
-  $('toGame').addEventListener('click', () => $('game').scrollIntoView());
 
   /* ======================================================================
      Balloon game
@@ -354,7 +346,6 @@
     $('prizeOverlay').hidden = false;
     confetti(80);
   });
-  $('prizeToLetter').addEventListener('click', scrollToLetterAndOpen);
 
   /* ======================================================================
      Photo gallery: tap the polaroid to flip through photos of Gannah
