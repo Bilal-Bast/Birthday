@@ -24,7 +24,7 @@
     { src: 'photos/3.jpg', caption: ' ♡',              alt: 'Gannah posing with her hand on her cheek' },
   ];
 
-  // 19 reasons, one per heart. TODO: replace these with Bilal's real reasons.
+  // 17 reasons, one per heart. TODO: replace these with Bilal's real reasons.
   const REASONS = [
     'Your laugh makes my whole day better.',
     'You are soo cute.',
@@ -37,8 +37,6 @@
     'Your smile is my favourite thing.',
     'You make the distance feel small.',
     'You remember the little things.',
-    'You are silly with me.',
-    'You listen, really listen.',
     'You work so hard for your dreams.',
     'You make me laugh when I am down.',
     'You are beautiful inside and out.',
@@ -47,7 +45,7 @@
     'You are you, and I love you.',
   ];
 
-  // What she wins after popping 19 balloons. TODO: set the real prize.
+  // What she wins after popping 17 balloons. TODO: set the real prize.
   const PRIZE_TEXT = 'A dinner of your choice, the first time we are in the same city. I am paying.';
 
   // Where you both are (exact spots). Shown on the "distance between us" map.
@@ -158,7 +156,7 @@
   /* ======================================================================
      Balloon game
      ====================================================================== */
-  const GOAL = 19;
+  const GOAL = 17;
   const BEST_KEY = 'gannah-best';
 
   // Spawn odds: <18% grumpy, next 10% golden, the rest normal
@@ -228,8 +226,8 @@
       el,
       type,
       x: 16 + Math.random() * (width - 96),
-      y: height + 10,                                  // start just below the box
-      speed: 60 + Math.random() * 70 + score * 3,      // gets faster as score rises
+      y: height + 10,                                 
+      speed: 60 + Math.random() * 70 + score * 3,      
       sway: Math.random() * Math.PI * 2,
     };
 
@@ -333,7 +331,7 @@
     }
 
     $('winText').textContent =
-      `19 balloons in ${seconds.toFixed(1)} seconds. Fast, cute, and 19. Your prize is waiting.`;
+      `17 balloons in ${seconds.toFixed(1)} seconds. Fast, cute, and 17. Your prize is waiting.`;
     $('win').hidden = false;
     confetti(150);
   }
@@ -394,7 +392,7 @@
   initGallery();
 
   /* ======================================================================
-     19 reasons I love you
+     17 reasons I love you
      ====================================================================== */
   function initReasons() {
     const hearts = $('hearts');
