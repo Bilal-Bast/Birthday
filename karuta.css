@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Karuta page (builds on style.css)
+   ========================================================================== */
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--deep);
+  font-weight: 800;
+  text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+
+.scorebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.scorebar .pill b { margin-left: 6px; }
+.scorebar .round { font-size: 18px; color: var(--muted); }
+
+.reader {
+  max-width: 760px;
+  padding: 18px 22px;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--paperInk);
+  box-shadow: inset 0 0 0 6px #fff, 0 10px 0 var(--deep);
+}
+.reader .up { margin: 0; font: 400 clamp(22px, 4vw, 32px) "Yuji Syuku", serif; }
+.reader .ro { margin: 4px 0 0; font: 700 20px "Gaegu", cursive; color: var(--deep); }
+.reader .en { margin: 8px 0 0; min-height: 1.5em; }
+.reader .by { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+.msg {
+  min-height: 1.6em;
+  margin: 16px 0 8px;
+  font: 22px "Chewy", cursive;
+  color: var(--deep);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+.options label { font-weight: 700; cursor: pointer; }
+
+/* ---------- Tatami & cards ---------- */
+.tatami {
+  padding: clamp(12px, 2.5vw, 28px);
+  border-radius: 28px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(50% - 2px), rgba(0, 0, 0, .18) calc(50% - 2px) 50%, transparent 50%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .05) 0 3px, transparent 3px 7px),
+    #8aa05a;
+  box-shadow: inset 0 0 0 6px #fff, 0 14px 0 var(--deep);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: clamp(8px, 2vw, 18px);
+  min-height: 180px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 190px;
+  padding: 14px 8px 10px;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #2b1a12;
+  box-shadow: 0 4px 0 #b9a77a, 0 8px 14px rgba(0, 0, 0, .25);
+  font-weight: 700;
+}
+.card:hover { transform: translateY(-3px) rotate(-1deg); }
+
+.card .kana {
+  font: 400 clamp(15px, 2.4vw, 19px)/1.5 "Yuji Syuku", serif;
+  text-align: center;
+}
+.card .romaji {
+  font: 700 12px/1.25 "Baloo 2", sans-serif;
+  color: #6b4a3a;
+  text-align: center;
+}
+
+.card.taken {
+  cursor: default;
+  transform: scale(.94);
+  opacity: .55;
+  filter: grayscale(.3);
+  pointer-events: none;
+}
+.card.by-gannah { box-shadow: 0 0 0 4px var(--pink), 0 4px 0 #b9a77a; opacity: .8; }
+.card.by-bilal  { box-shadow: 0 0 0 4px #5a8fd6, 0 4px 0 #b9a77a; opacity: .8; }
+
+.card.oops { animation: shake .4s; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-8px) rotate(-2deg); }
+  75%      { transform: translateX(8px)  rotate(2deg); }
+}
+
+.end {
+  margin-top: 24px;
+  padding: 20px 24px;
+  max-width: 560px;
+  border-radius: 28px;
+  background: var(--paper);
+  color: var(--paperInk);
+  box-shadow: inset 0 0 0 6px #fff, 0 10px 0 var(--deep);
+}
+.end[hidden] { display: none; }
+.end h3 { margin: 0 0 6px; font: 32px "Chewy", cursive; color: var(--deep); }
+
+@media (max-width: 760px) {
+  .field { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .card  { min-height: 170px; }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karuta with Bilal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@500;700;800&family=Gaegu:wght@400;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="karuta.css">
+</head>
+
+<body>
+  <section class="band">
+    <div class="wrap">
+      <a class="back" href="index.html#letter">← back to your birthday page</a>
+
+      <h2>Karuta with Bilal 🎴</h2>
+      <p class="sub">
+        A poem's first half is read out. Find the card with the second half and tap it
+        before I do. Wrong card costs you a point!
+      </p>
+
+      <div class="scorebar">
+        <span class="pill">Gannah <b id="gScore">0</b></span>
+        <span class="pill round" id="round">0 / 10</span>
+        <span class="pill">Bilal <b id="bScore">0</b></span>
+      </div>
+
+      <div class="reader" aria-live="polite">
+        <p class="up" id="readerUp">Press start when you're ready</p>
+        <p class="ro" id="readerRo"></p>
+        <p class="en" id="readerEn"></p>
+        <p class="by" id="readerBy"></p>
+      </div>
+
+      <p class="msg" id="msg" aria-live="polite"></p>
+
+      <div class="options">
+        <button id="startGame" type="button">Start</button>
+        <label><input type="checkbox" id="hintOn" checked> English hints</label>
+        <label><input type="checkbox" id="soundOn"> Read aloud (Japanese)</label>
+      </div>
+
+      <div class="tatami">
+        <div class="field" id="field"></div>
+      </div>
+
+      <div class="end" id="endBox" hidden>
+        <h3 id="endTitle"></h3>
+        <p id="endText"></p>
+        <button id="playAgain" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>made with love for Gannah · 2 December 2026</footer>
+
+  <script src="karuta.js"></script>
+</body>
+</html>
