@@ -24,12 +24,11 @@
     { src: 'photos/3.jpg', caption: ' ♡',              alt: 'Gannah posing with her hand on her cheek' },
   ];
 
-  // 17 reasons, one per heart. TODO: replace these with Bilal's real reasons.
   const REASONS = [
     'Your laugh makes my whole day better.',
     'You are soo cute.',
     'You make boring days feel like celebrations.',
-    'You are always there when I need you.',
+    'You always care about me even though u blocked me.',
     'You are soo funny and i cant stop laughing when texting you.',
     'You are kind to everyone you meet.',
     'You make me want to be better for you.',
