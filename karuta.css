@@ -73,7 +73,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 190px;
+  min-height: 230px;
   padding: 14px 8px 10px;
   border-radius: 8px;
   background: #fffaf0;
@@ -84,8 +84,11 @@
 .card:hover { transform: translateY(-3px) rotate(-1deg); }
 
 .card .kana {
-  font: 400 clamp(15px, 2.4vw, 19px)/1.5 "Yuji Syuku", serif;
-  text-align: center;
+  font: 400 clamp(15px, 2.4vw, 19px)/1.6 "Yuji Syuku", serif;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  text-align: start;
+  letter-spacing: .08em;
 }
 .card .romaji {
   font: 700 12px/1.25 "Baloo 2", sans-serif;
@@ -125,5 +128,5 @@
 
 @media (max-width: 760px) {
   .field { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
-  .card  { min-height: 170px; }
+  .card  { min-height: 210px; }
 }
