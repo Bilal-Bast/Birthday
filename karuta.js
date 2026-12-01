@@ -6,10 +6,10 @@
 
   /* ---------- Easy knobs ---------- */
   const CARDS_IN_PLAY   = 10;     // cards on the tatami = rounds played
-  const BILAL_MIN_MS    = 4500;   // fastest Bilal can grab at the start
-  const BILAL_MAX_MS    = 8500;   // slowest Bilal can grab at the start
+  const BILAL_MIN_MS    = 8500;   // fastest Bilal can grab at the start
+  const BILAL_MAX_MS    = 10500;   // slowest Bilal can grab at the start
   const BILAL_SPEEDUP   = 250;    // Bilal gets this much faster each round
-  const BILAL_FLOOR_MS  = 2500;   // ...but never faster than this
+  const BILAL_FLOOR_MS  = 4500;   // ...but never faster than this
   const WRONG_PENALTY   = 1;      // points lost for grabbing the wrong card
 
   /* ---------- Poems (Hyakunin Isshu, public domain) ----------
